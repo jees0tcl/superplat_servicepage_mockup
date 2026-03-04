@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login — SUPERPLAT</title>
+  <link rel="stylesheet" href="../assets/css/variables.css">
+  <link rel="stylesheet" href="../assets/css/global.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <style>
+    .login-page {
+      min-height: calc(100vh - var(--header-height));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-2xl) var(--space-lg);
+      background: var(--color-gradient-hero);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-xl);
+      padding: var(--space-2xl);
+      position: relative;
+      z-index: 1;
+    }
+
+    .login-logo {
+      text-align: center;
+      margin-bottom: var(--space-2xl);
+    }
+
+    .login-logo__text {
+      font-size: var(--font-size-2xl);
+      font-weight: var(--font-weight-bold);
+      color: var(--color-primary);
+      letter-spacing: 3px;
+    }
+
+    .login-logo__sub {
+      font-size: var(--font-size-xs);
+      color: var(--text-tertiary);
+      margin-top: var(--space-xs);
+    }
+
+    .login-tabs {
+      display: flex;
+      margin-bottom: var(--space-xl);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .login-tab {
+      flex: 1;
+      text-align: center;
+      padding: var(--space-md);
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-medium);
+      color: var(--text-tertiary);
+      border-bottom: 2px solid transparent;
+      transition: all var(--transition-fast);
+      cursor: pointer;
+    }
+
+    .login-tab.active {
+      color: var(--color-primary);
+      border-bottom-color: var(--color-primary);
+    }
+
+    .login-tab:hover:not(.active) {
+      color: var(--text-secondary);
+    }
+
+    .login-form,
+    .signup-form {
+      display: none;
+    }
+
+    .login-form.active,
+    .signup-form.active {
+      display: block;
+    }
+
+    .social-login {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xl);
+    }
+
+    .social-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      padding: 12px;
+      border-radius: var(--radius-md);
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-medium);
+      transition: all var(--transition-fast);
+      cursor: pointer;
+      border: 1px solid var(--border-color);
+      background: var(--bg-tertiary);
+      color: var(--text-primary);
+    }
+
+    .social-btn:hover {
+      border-color: var(--border-color-hover);
+    }
+
+    .social-btn--google {
+      background: #fff;
+      color: #333;
+      border-color: #ddd;
+    }
+
+    .social-btn--kakao {
+      background: #FEE500;
+      color: #191919;
+      border-color: #FEE500;
+    }
+
+    .social-btn--apple {
+      background: #000;
+      color: #fff;
+      border-color: #333;
+    }
+
+    .login-divider {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      margin-bottom: var(--space-xl);
+      color: var(--text-tertiary);
+      font-size: var(--font-size-xs);
+    }
+
+    .login-divider::before,
+    .login-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border-color);
+    }
+
+    .login-links {
+      display: flex;
+      justify-content: center;
+      gap: var(--space-lg);
+      margin-top: var(--space-xl);
+    }
+
+    .login-links a {
+      font-size: var(--font-size-xs);
+      color: var(--text-tertiary);
+      transition: color var(--transition-fast);
+    }
+
+    .login-links a:hover {
+      color: var(--color-primary);
+    }
+
+    .signup-agreement {
+      margin: var(--space-lg) 0;
+    }
+
+    .agreement-item {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-xs) 0;
+    }
+
+    .agreement-item input[type="checkbox"] {
+      accent-color: var(--color-primary);
+    }
+
+    .agreement-item label {
+      font-size: var(--font-size-xs);
+      color: var(--text-secondary);
+    }
+
+    .agreement-item label a {
+      color: var(--color-primary);
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main>
+    <div class="login-page">
+      <div class="particles-bg"></div>
+
+      <div class="login-card">
+        <div class="login-logo">
+          <div class="login-logo__text">SUPERPLAT</div>
+          <div class="login-logo__sub">Social Action Adventure</div>
+        </div>
+
+        <div class="login-tabs">
+          <button class="login-tab active" onclick="switchLoginTab('login')">로그인</button>
+          <button class="login-tab" onclick="switchLoginTab('signup')">회원가입</button>
+        </div>
+
+        <!-- Login Form -->
+        <div class="login-form active" id="loginForm">
+          <div class="social-login">
+            <button class="social-btn social-btn--google" onclick="alert('목업 페이지입니다.')">
+              <span>G</span> Google로 로그인
+            </button>
+            <button class="social-btn social-btn--kakao" onclick="alert('목업 페이지입니다.')">
+              <span>💬</span> Kakao로 로그인
+            </button>
+            <button class="social-btn social-btn--apple" onclick="alert('목업 페이지입니다.')">
+              <span>🍎</span> Apple로 로그인
+            </button>
+          </div>
+
+          <div class="login-divider">또는</div>
+
+          <form onsubmit="event.preventDefault(); alert('목업 페이지입니다.');">
+            <div class="form-group">
+              <input type="email" class="form-input" placeholder="이메일 주소">
+            </div>
+            <div class="form-group">
+              <input type="password" class="form-input" placeholder="비밀번호">
+            </div>
+            <button type="submit" class="btn btn--primary" style="width:100%">로그인</button>
+          </form>
+
+          <div class="login-links">
+            <a href="#">비밀번호 찾기</a>
+            <a href="#">이메일 찾기</a>
+          </div>
+        </div>
+
+        <!-- Signup Form -->
+        <div class="signup-form" id="signupForm">
+          <div class="social-login">
+            <button class="social-btn social-btn--google" onclick="alert('목업 페이지입니다.')">
+              <span>G</span> Google로 가입
+            </button>
+            <button class="social-btn social-btn--kakao" onclick="alert('목업 페이지입니다.')">
+              <span>💬</span> Kakao로 가입
+            </button>
+            <button class="social-btn social-btn--apple" onclick="alert('목업 페이지입니다.')">
+              <span>🍎</span> Apple로 가입
+            </button>
+          </div>
+
+          <div class="login-divider">또는 이메일로 가입</div>
+
+          <form onsubmit="event.preventDefault(); alert('목업 페이지입니다.');">
+            <div class="form-group">
+              <input type="email" class="form-input" placeholder="이메일 주소">
+            </div>
+            <div class="form-group">
+              <input type="password" class="form-input" placeholder="비밀번호 (8자 이상)">
+            </div>
+            <div class="form-group">
+              <input type="password" class="form-input" placeholder="비밀번호 확인">
+            </div>
+            <div class="form-group">
+              <input type="text" class="form-input" placeholder="닉네임 (2~12자)">
+            </div>
+
+            <div class="signup-agreement">
+              <div class="agreement-item">
+                <input type="checkbox" id="agreeAll">
+                <label for="agreeAll" style="font-weight:var(--font-weight-semibold); color:var(--text-primary)">전체 동의</label>
+              </div>
+              <div class="agreement-item">
+                <input type="checkbox" id="agree1">
+                <label for="agree1"><a href="#">이용약관</a> 동의 (필수)</label>
+              </div>
+              <div class="agreement-item">
+                <input type="checkbox" id="agree2">
+                <label for="agree2"><a href="#">개인정보처리방침</a> 동의 (필수)</label>
+              </div>
+              <div class="agreement-item">
+                <input type="checkbox" id="agree3">
+                <label for="agree3">마케팅 수신 동의 (선택)</label>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn--primary" style="width:100%">회원가입</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="../assets/js/global.js"></script>
+  <script>
+    function switchLoginTab(tab) {
+      document.querySelectorAll('.login-tab').forEach((t, i) => {
+        t.classList.toggle('active', (tab === 'login' && i === 0) || (tab === 'signup' && i === 1));
+      });
+      document.getElementById('loginForm').classList.toggle('active', tab === 'login');
+      document.getElementById('signupForm').classList.toggle('active', tab === 'signup');
+    }
+
+    // "전체 동의" checkbox
+    document.addEventListener('DOMContentLoaded', () => {
+      const agreeAll = document.getElementById('agreeAll');
+      if (agreeAll) {
+        agreeAll.addEventListener('change', () => {
+          document.querySelectorAll('.signup-agreement input[type="checkbox"]').forEach(cb => {
+            cb.checked = agreeAll.checked;
+          });
+        });
+      }
+    });
+  </script>
+</body>
+</html>

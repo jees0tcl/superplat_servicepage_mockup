@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Download — SUPERPLAT</title>
+  <link rel="stylesheet" href="../assets/css/variables.css">
+  <link rel="stylesheet" href="../assets/css/global.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <style>
+    .download-hero {
+      text-align: center;
+      padding: var(--space-4xl) 0;
+      background: var(--color-gradient-hero);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .download-hero .particles-bg::before {
+      opacity: 0.1;
+    }
+
+    .download-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-2xl);
+      margin-top: var(--space-3xl);
+    }
+
+    .download-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-xl);
+      padding: var(--space-2xl);
+      text-align: center;
+      transition: all var(--transition-base);
+    }
+
+    .download-card:hover {
+      border-color: var(--color-primary);
+      box-shadow: 0 0 30px rgba(168, 255, 0, 0.08);
+    }
+
+    .download-card__icon {
+      font-size: 56px;
+      margin-bottom: var(--space-lg);
+    }
+
+    .download-card__title {
+      font-size: var(--font-size-xl);
+      font-weight: var(--font-weight-bold);
+      margin-bottom: var(--space-sm);
+    }
+
+    .download-card__desc {
+      color: var(--text-secondary);
+      font-size: var(--font-size-sm);
+      margin-bottom: var(--space-xl);
+      line-height: var(--line-height-relaxed);
+    }
+
+    .download-card__version {
+      font-size: var(--font-size-xs);
+      color: var(--text-tertiary);
+      margin-top: var(--space-md);
+    }
+
+    .store-badges {
+      display: flex;
+      gap: var(--space-md);
+      justify-content: center;
+      margin-top: var(--space-md);
+    }
+
+    .store-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: 12px 24px;
+      background: var(--bg-tertiary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      font-size: var(--font-size-sm);
+      color: var(--text-secondary);
+      transition: all var(--transition-fast);
+    }
+
+    .store-badge:hover {
+      border-color: var(--border-color-hover);
+    }
+
+    .store-badge__icon {
+      font-size: 20px;
+    }
+
+    .store-badge__label {
+      font-size: var(--font-size-xs);
+      color: var(--text-tertiary);
+    }
+
+    .store-badge__name {
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-semibold);
+    }
+
+    .coming-soon-badge {
+      display: inline-block;
+      background: rgba(192, 132, 252, 0.15);
+      color: var(--color-secondary);
+      font-size: var(--font-size-xs);
+      font-weight: var(--font-weight-semibold);
+      padding: 4px 12px;
+      border-radius: var(--radius-full);
+      margin-top: var(--space-sm);
+    }
+
+    .qr-section {
+      text-align: center;
+      padding: var(--space-2xl);
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-xl);
+      margin-top: var(--space-2xl);
+    }
+
+    .qr-placeholder {
+      width: 160px;
+      height: 160px;
+      background: white;
+      border-radius: var(--radius-md);
+      margin: var(--space-lg) auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: var(--font-size-xs);
+      color: #333;
+    }
+
+    .mobile-features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-2xl);
+    }
+
+    .mobile-feature-item {
+      display: flex;
+      gap: var(--space-md);
+      align-items: flex-start;
+    }
+
+    .mobile-feature-item__icon {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, rgba(192, 132, 252, 0.15), rgba(244, 114, 182, 0.05));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .mobile-feature-item h4 {
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-semibold);
+      margin-bottom: 2px;
+    }
+
+    .mobile-feature-item p {
+      font-size: var(--font-size-xs);
+      color: var(--text-secondary);
+    }
+
+    @media (max-width: 800px) {
+      .download-cards {
+        grid-template-columns: 1fr;
+      }
+      .store-badges {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+
+    /* PC-only QR section */
+    @media (max-width: 800px) {
+      .qr-section--pc-only {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main>
+    <div class="page-hero">
+      <div class="container">
+        <h1 class="page-hero__title fade-in">Download</h1>
+        <p class="page-hero__desc fade-in">SuperPlat을 다운로드하고 슈퍼타운에 접속하세요.</p>
+      </div>
+    </div>
+
+    <section class="section">
+      <div class="container">
+        <div class="download-cards fade-in">
+          <!-- PC Download -->
+          <div class="download-card">
+            <div class="download-card__icon">🖥️</div>
+            <h2 class="download-card__title">PC 런처</h2>
+            <p class="download-card__desc">Windows 10/11 지원<br>홈페이지에서 바로 다운로드하여 슈퍼타운에 접속하세요.</p>
+            <a href="#" class="btn btn--primary btn--lg" style="width:100%">🖥️ 런처 다운로드</a>
+            <p class="download-card__version">v1.0 · 2026.04 출시 예정</p>
+          </div>
+
+          <!-- Mobile Download -->
+          <div class="download-card">
+            <div class="download-card__icon">📱</div>
+            <h2 class="download-card__title">모바일 앱</h2>
+            <p class="download-card__desc">인터렉티브 스토리를 만들고 공유하고,<br>AI 페르소나 챗봇과 대화하세요.</p>
+            <div class="store-badges">
+              <div class="store-badge">
+                <span class="store-badge__icon">🍎</span>
+                <div>
+                  <div class="store-badge__label">Download on the</div>
+                  <div class="store-badge__name">App Store</div>
+                </div>
+              </div>
+              <div class="store-badge">
+                <span class="store-badge__icon">▶️</span>
+                <div>
+                  <div class="store-badge__label">GET IT ON</div>
+                  <div class="store-badge__name">Google Play</div>
+                </div>
+              </div>
+            </div>
+            <span class="coming-soon-badge">Coming Soon — 2026.03</span>
+          </div>
+        </div>
+
+        <!-- QR Code (PC only) -->
+        <div class="qr-section qr-section--pc-only fade-in">
+          <h3 style="font-size:var(--font-size-lg); margin-bottom:var(--space-sm);">모바일에서 바로 다운로드</h3>
+          <p style="color:var(--text-secondary); font-size:var(--font-size-sm);">QR 코드를 스캔하면 OS에 맞는 스토어로 자동 이동합니다.</p>
+          <div class="qr-placeholder">QR CODE<br><span style="font-size:10px;">download.superplat.world</span></div>
+          <p style="color:var(--text-tertiary); font-size:var(--font-size-xs); margin-top:var(--space-sm);">User-Agent 기반 OS 감지 → 자동 스토어 리다이렉트</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Spec Table -->
+    <section class="section" style="background: var(--bg-secondary);">
+      <div class="container">
+        <div class="section-header fade-in">
+          <span class="section-label">System Requirements</span>
+          <h2 class="section-title">최소 사양</h2>
+        </div>
+
+        <div class="grid-2 fade-in" style="gap: var(--space-2xl);">
+          <div>
+            <h3 style="font-size:var(--font-size-md); font-weight:var(--font-weight-semibold); margin-bottom:var(--space-lg);">
+              <span class="badge badge--primary">PC</span> 요구 사양
+            </h3>
+            <table class="spec-table">
+              <tr><th>OS</th><td>Windows 10 64-bit 이상</td></tr>
+              <tr><th>CPU</th><td>Intel Core i5-8400 / AMD Ryzen 5 2600</td></tr>
+              <tr><th>RAM</th><td>8 GB</td></tr>
+              <tr><th>GPU</th><td>NVIDIA GTX 1060 / AMD RX 580</td></tr>
+              <tr><th>Storage</th><td>10 GB 이상</td></tr>
+              <tr><th>Network</th><td>상시 인터넷 연결 필요</td></tr>
+            </table>
+          </div>
+
+          <div>
+            <h3 style="font-size:var(--font-size-md); font-weight:var(--font-weight-semibold); margin-bottom:var(--space-lg);">
+              <span class="badge badge--secondary">Mobile</span> 요구 사양
+            </h3>
+            <table class="spec-table">
+              <tr><th>iOS</th><td>iOS 15.0 이상 (iPhone 11+)</td></tr>
+              <tr><th>Android</th><td>Android 9.0 (Pie) 이상 (RAM 4GB+)</td></tr>
+              <tr><th>Storage</th><td>1 GB 이상</td></tr>
+              <tr><th>Network</th><td>안정적인 Wi-Fi 또는 4G LTE 연결 권장</td></tr>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mobile Feature Summary -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header fade-in">
+          <span class="section-label">Mobile App</span>
+          <h2 class="section-title">모바일 앱 주요 기능</h2>
+        </div>
+
+        <div class="mobile-features fade-in">
+          <div class="mobile-feature-item">
+            <div class="mobile-feature-item__icon">🤖</div>
+            <div>
+              <h4>AI 페르소나 캐릭터</h4>
+              <p>나만의 AI 페르소나 캐릭터를 생성하고 대화하세요</p>
+            </div>
+          </div>
+          <div class="mobile-feature-item">
+            <div class="mobile-feature-item__icon">📖</div>
+            <div>
+              <h4>인터렉티브 스토리</h4>
+              <p>이미지/영상으로 인터렉티브 스토리를 제작하고 플레이</p>
+            </div>
+          </div>
+          <div class="mobile-feature-item">
+            <div class="mobile-feature-item__icon">🎭</div>
+            <div>
+              <h4>IP 캐릭터 연동 스토리</h4>
+              <p>엔카이브, 블루콘 등 IP 캐릭터가 등장하는 스토리</p>
+            </div>
+          </div>
+          <div class="mobile-feature-item">
+            <div class="mobile-feature-item__icon">💬</div>
+            <div>
+              <h4>소셜 기능</h4>
+              <p>좋아요, 댓글, 공유로 함께 즐기는 소셜 경험</p>
+            </div>
+          </div>
+          <div class="mobile-feature-item">
+            <div class="mobile-feature-item__icon">🔗</div>
+            <div>
+              <h4>PC 계정 연동</h4>
+              <p>PC와 모바일 계정을 연동하여 이어서 즐기기</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="../assets/js/global.js"></script>
+</body>
+</html>

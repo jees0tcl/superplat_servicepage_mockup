@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About — SUPERPLAT</title>
+  <link rel="stylesheet" href="../assets/css/variables.css">
+  <link rel="stylesheet" href="../assets/css/global.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <style>
+    /* ── About Intro ── */
+    .about-intro {
+      max-width: 800px;
+      margin: 0 auto var(--space-3xl);
+      text-align: center;
+    }
+
+    .about-intro p {
+      color: var(--text-secondary);
+      line-height: var(--line-height-relaxed);
+      font-size: var(--font-size-md);
+    }
+
+    /* ── Dynamic Hero per Tab ── */
+    .service-hero {
+      text-align: center;
+      padding: var(--space-4xl) 0 var(--space-2xl);
+      background: var(--color-gradient-hero);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-hero .container { position: relative; z-index: 1; }
+
+    .service-hero__eyebrow {
+      display: inline-block;
+      font-size: var(--font-size-xs);
+      font-weight: var(--font-weight-semibold);
+      color: var(--color-primary);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: var(--space-md);
+    }
+
+    .service-hero__title {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: var(--font-weight-black);
+      line-height: 1.2;
+      margin-bottom: var(--space-lg);
+      transition: opacity 0.3s ease;
+    }
+
+    .service-hero__desc {
+      font-size: var(--font-size-md);
+      color: var(--text-secondary);
+      max-width: 600px;
+      margin: 0 auto;
+      line-height: var(--line-height-relaxed);
+      transition: opacity 0.3s ease;
+    }
+
+    .service-hero__visual {
+      margin-top: var(--space-xl);
+      font-size: 72px;
+      transition: opacity 0.3s ease;
+    }
+
+    /* Hero tabs (inline within hero) */
+    .hero-tabs {
+      display: flex;
+      justify-content: center;
+      gap: var(--space-sm);
+      margin-top: var(--space-xl);
+    }
+
+    .hero-tab {
+      padding: 10px 24px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border-color);
+      background: rgba(255,255,255,0.05);
+      color: var(--text-secondary);
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-medium);
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+
+    .hero-tab:hover {
+      border-color: var(--border-color-hover);
+      color: var(--text-primary);
+    }
+
+    .hero-tab.active {
+      background: var(--color-primary);
+      color: #000;
+      border-color: var(--color-primary);
+      font-weight: var(--font-weight-bold);
+    }
+
+    /* Panel visibility */
+    .service-panel { display: none; }
+    .service-panel.active { display: block; }
+
+    @media (max-width: 800px) {
+      .hero-tabs { flex-wrap: wrap; }
+      .hero-tab { padding: 8px 16px; font-size: var(--font-size-xs); }
+    }
+
+    /* ── Comparison Table ── */
+    .compare-table {
+      max-width: 700px;
+      margin: var(--space-2xl) auto;
+    }
+
+    .compare-row {
+      display: grid;
+      grid-template-columns: 1fr 40px 1fr;
+      gap: var(--space-md);
+      align-items: center;
+      padding: var(--space-md) 0;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .compare-row:first-child {
+      font-weight: var(--font-weight-semibold);
+      font-size: var(--font-size-sm);
+      color: var(--text-tertiary);
+    }
+
+    .compare-old {
+      text-align: right;
+      color: var(--text-tertiary);
+      font-size: var(--font-size-sm);
+      text-decoration: line-through;
+      opacity: 0.6;
+    }
+
+    .compare-arrow { text-align: center; color: var(--color-primary); }
+
+    .compare-new {
+      font-size: var(--font-size-sm);
+      color: var(--color-primary);
+      font-weight: var(--font-weight-medium);
+    }
+
+    /* ── Diff Points ── */
+    .diff-points {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-lg);
+      margin-top: var(--space-2xl);
+    }
+
+    .diff-point {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: var(--space-xl);
+      text-align: center;
+      transition: all var(--transition-base);
+    }
+
+    .diff-point:hover {
+      border-color: var(--color-primary);
+      transform: translateY(-2px);
+    }
+
+    .diff-point__icon { font-size: 32px; margin-bottom: var(--space-md); }
+
+    .diff-point__title {
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-bold);
+      color: var(--color-primary);
+      margin-bottom: var(--space-xs);
+    }
+
+    .diff-point__desc {
+      font-size: var(--font-size-xs);
+      color: var(--text-secondary);
+      line-height: var(--line-height-relaxed);
+    }
+
+    /* ── Service Highlights ── */
+    .service-highlight {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-2xl);
+      align-items: center;
+      margin-bottom: var(--space-3xl);
+    }
+
+    .service-highlight:nth-child(even) { direction: rtl; }
+    .service-highlight:nth-child(even) > * { direction: ltr; }
+
+    .service-highlight__visual {
+      aspect-ratio: 16/10;
+      background: var(--bg-tertiary);
+      border-radius: var(--radius-lg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 64px;
+      border: 1px solid var(--border-color);
+    }
+
+    .service-highlight__content h3 {
+      font-size: var(--font-size-2xl);
+      font-weight: var(--font-weight-bold);
+      margin-bottom: var(--space-md);
+    }
+
+    .service-highlight__content p {
+      color: var(--text-secondary);
+      line-height: var(--line-height-relaxed);
+      margin-bottom: var(--space-lg);
+    }
+
+    .service-highlight__list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .service-highlight__list li {
+      font-size: var(--font-size-sm);
+      color: var(--text-secondary);
+      padding-left: var(--space-lg);
+      position: relative;
+    }
+
+    .service-highlight__list li::before {
+      content: '✦';
+      position: absolute;
+      left: 0;
+      color: var(--color-primary);
+      font-size: 10px;
+      top: 3px;
+    }
+
+    /* ── Emotion Currency ── */
+    .currency-block {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-xl);
+      padding: var(--space-2xl);
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: var(--space-xl);
+      align-items: center;
+      max-width: 700px;
+      margin: var(--space-2xl) auto 0;
+    }
+
+    .currency-block__icon {
+      width: 72px; height: 72px;
+      border-radius: var(--radius-full);
+      background: linear-gradient(135deg, rgba(168, 255, 0, 0.2), rgba(168, 255, 0, 0.05));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 32px;
+    }
+
+    .currency-block h4 { font-size: var(--font-size-lg); margin-bottom: var(--space-xs); }
+    .currency-block p { font-size: var(--font-size-sm); color: var(--text-secondary); line-height: var(--line-height-relaxed); }
+
+    /* ── Content Cards (Coming Soon) ── */
+    .content-grid-service {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--space-lg);
+      margin-top: var(--space-xl);
+    }
+
+    .cs-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-xl);
+      padding: var(--space-xl);
+      transition: all var(--transition-base);
+      position: relative;
+    }
+
+    .cs-card:hover { border-color: var(--color-primary); transform: translateY(-3px); }
+    .cs-card__icon { font-size: 36px; margin-bottom: var(--space-md); }
+    .cs-card__title { font-size: var(--font-size-md); font-weight: var(--font-weight-bold); margin-bottom: var(--space-sm); }
+    .cs-card__desc { font-size: var(--font-size-sm); color: var(--text-secondary); line-height: var(--line-height-relaxed); }
+    .cs-card__badge { position: absolute; top: var(--space-md); right: var(--space-md); }
+
+    /* ── Mobile Story Flow ── */
+    .story-flow-service { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-2xl); margin-top: var(--space-xl); }
+    .sf-side {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-xl);
+      padding: var(--space-2xl);
+    }
+    .sf-side:hover { border-color: var(--color-secondary); }
+    .sf-side__icon { font-size: 48px; margin-bottom: var(--space-lg); }
+    .sf-side h3 { font-size: var(--font-size-xl); font-weight: var(--font-weight-bold); margin-bottom: var(--space-md); }
+    .sf-side p { color: var(--text-secondary); font-size: var(--font-size-sm); line-height: var(--line-height-relaxed); margin-bottom: var(--space-lg); }
+    .sf-steps { display: flex; flex-direction: column; gap: var(--space-sm); }
+    .sf-step {
+      display: flex; align-items: center; gap: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      background: rgba(192, 132, 252, 0.05);
+      border-radius: var(--radius-md);
+      font-size: var(--font-size-sm);
+    }
+    .sf-step__num {
+      width: 24px; height: 24px; border-radius: 50%;
+      background: var(--color-secondary); color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: var(--font-weight-bold); flex-shrink: 0;
+    }
+
+    /* ── Web Tool Preview ── */
+    .web-tool-preview {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .web-tool-toolbar {
+      display: flex; align-items: center; gap: var(--space-sm);
+      padding: var(--space-md) var(--space-lg);
+      background: var(--bg-tertiary);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .web-tool-dot { width: 10px; height: 10px; border-radius: 50%; }
+
+    .web-tool-body {
+      padding: var(--space-2xl); text-align: center; min-height: 250px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: var(--space-md);
+    }
+
+    /* ── Core Loop ── */
+    .loop-visual {
+      display: flex; align-items: center; justify-content: center;
+      gap: var(--space-md); flex-wrap: wrap; padding: var(--space-xl) 0;
+    }
+
+    .loop-item {
+      text-align: center; padding: var(--space-lg);
+      background: var(--bg-card); border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg); min-width: 100px; flex: 1;
+      transition: all var(--transition-base);
+    }
+
+    .loop-item:hover { border-color: var(--color-primary); transform: translateY(-2px); }
+    .loop-item__icon { font-size: 28px; margin-bottom: var(--space-sm); }
+    .loop-item__name { font-size: var(--font-size-xs); font-weight: var(--font-weight-bold); color: var(--color-primary); }
+    .loop-item__desc { font-size: 10px; color: var(--text-secondary); margin-top: 2px; }
+    .loop-sep { color: var(--text-tertiary); font-size: 18px; flex-shrink: 0; }
+
+    @media (max-width: 800px) {
+      .diff-points { grid-template-columns: 1fr; }
+      .service-highlight { grid-template-columns: 1fr; }
+      .service-highlight:nth-child(even) { direction: ltr; }
+      .currency-block { grid-template-columns: 1fr; text-align: center; }
+      .content-grid-service { grid-template-columns: 1fr; }
+      .story-flow-service { grid-template-columns: 1fr; }
+      .loop-sep { display: none; }
+      .loop-item { min-width: calc(50% - var(--space-md)); }
+    }
+  </style>
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main>
+    <!-- Dynamic Service Hero -->
+    <div class="service-hero" id="serviceHero">
+      <div class="container">
+        <div class="service-hero__eyebrow" id="heroEyebrow">About SuperPlat</div>
+        <h1 class="service-hero__title" id="heroTitle">함께 어울리는 소셜 월드,<br>AI 페르소나와 함께</h1>
+        <p class="service-hero__desc" id="heroDesc">다양한 캐릭터들이 AI 페르소나 기반으로 자율적으로 생활하는 세상에 사람들이 들어와 관계를 맺고 함께 지내는 소셜 플랫폼. PC의 3D 월드부터 모바일 인터렉티브 스토리까지.</p>
+        <div class="service-hero__visual" id="heroVisual">🌐</div>
+        <div class="hero-tabs" id="heroTabs">
+          <button class="hero-tab active" data-hero-tab="about">슈퍼플랫이란?</button>
+          <button class="hero-tab" data-hero-tab="pc">PC 서비스</button>
+          <button class="hero-tab" data-hero-tab="mobile">모바일 서비스</button>
+          <button class="hero-tab" data-hero-tab="web">웹 서비스</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- About Section (shown when "슈퍼플랫이란?" tab active) -->
+    <section class="section service-panel active" id="panel-about">
+      <div class="container">
+        <div class="about-intro fade-in">
+          <p>SuperPlat은 사람들이 함께 어울리고 즐기는 <strong>소셜 플랫폼</strong>입니다. 이곳에서는 다양한 캐릭터들이 AI 페르소나 기반으로 주민처럼 함께 생활하고, 나를 대신하는 AI 페르소나가 내가 없는 사이에도 슈퍼타운의 일상을 이어갑니다. 인터렉티브 스토리 만들기, AI 챗봇 대화, AI 도슨트 안내까지 — 따뜻한 소셜 경험 속에 AI가 자연스럽게 녹아든 새로운 세상.</p>
+        </div>
+
+        <!-- Comparison -->
+        <div class="compare-table fade-in">
+          <div class="compare-row">
+            <div class="compare-old">기존 가상 세계</div>
+            <div class="compare-arrow"></div>
+            <div class="compare-new">SuperPlat</div>
+          </div>
+          <div class="compare-row">
+            <div class="compare-old">접속해야만 존재하는 아바타</div>
+            <div class="compare-arrow">→</div>
+            <div class="compare-new">내가 없는 사이에도 살아가는 AI 페르소나</div>
+          </div>
+          <div class="compare-row">
+            <div class="compare-old">NPC는 정해진 대사만 반복</div>
+            <div class="compare-arrow">→</div>
+            <div class="compare-new">AI 페르소나 기반으로 자율 생활하는 다양한 캐릭터</div>
+          </div>
+          <div class="compare-row">
+            <div class="compare-old">경쟁 · 랭킹 중심</div>
+            <div class="compare-arrow">→</div>
+            <div class="compare-new">관계 · 소셜 · 커뮤니케이션 중심</div>
+          </div>
+        </div>
+
+        <!-- SuperPlat이 특별한 이유 -->
+        <div class="section-header fade-in" style="margin-top:var(--space-2xl);">
+          <h2 class="section-title" style="font-size:var(--font-size-xl);">SuperPlat이 특별한 이유</h2>
+        </div>
+        <div class="diff-points fade-in">
+          <div class="diff-point">
+            <div class="diff-point__icon">🌱</div>
+            <div class="diff-point__title">따뜻한 커뮤니티</div>
+            <div class="diff-point__desc">경쟁 없이 관계를 쌓아가는 평화로운 공간</div>
+          </div>
+          <div class="diff-point">
+            <div class="diff-point__icon">🤖</div>
+            <div class="diff-point__title">AI가 자연스럽게 녹아든 세상</div>
+            <div class="diff-point__desc">캐릭터들이 AI 페르소나 기반으로 자율 생활</div>
+          </div>
+          <div class="diff-point">
+            <div class="diff-point__icon">🎨</div>
+            <div class="diff-point__title">나만의 공간 꾸미기</div>
+            <div class="diff-point__desc">마이스페이스에서 표현하는 나의 개성</div>
+          </div>
+          <div class="diff-point">
+            <div class="diff-point__icon">🎉</div>
+            <div class="diff-point__title">함께여서 더 즐거운</div>
+            <div class="diff-point__desc">퀴즈쇼, 이벤트, 소셜 활동</div>
+          </div>
+          <div class="diff-point">
+            <div class="diff-point__icon">📖</div>
+            <div class="diff-point__title">내 손으로 만드는 이야기</div>
+            <div class="diff-point__desc">인터렉티브 스토리 제작과 공유</div>
+          </div>
+          <div class="diff-point">
+            <div class="diff-point__icon">🔗</div>
+            <div class="diff-point__title">PC, 모바일, 웹 어디서든</div>
+            <div class="diff-point__desc">크로스 플랫폼 연동</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PC Panel -->
+    <section class="section service-panel" id="panel-pc" style="background: var(--bg-secondary);">
+      <div class="container">
+        <div class="service-highlight fade-in">
+          <div class="service-highlight__visual" style="background:linear-gradient(135deg, #0d1520, #152030);">🤖</div>
+          <div class="service-highlight__content">
+            <h3>다양한 캐릭터와 소통</h3>
+            <p>다양한 캐릭터들이 AI 페르소나 기반으로 자율적으로 생활하고 교류하는 살아있는 세상. 이 세상에 사람들이 들어와 캐릭터들과, 그리고 서로 관계를 맺고 커뮤니케이션하며 지냅니다. 내가 없는 사이에도 나의 페르소나는 슈퍼타운에서 계속 살아갑니다.</p>
+            <ul class="service-highlight__list">
+              <li>AI 페르소나 기반 자율 시뮬레이션 — 살아있는 세상</li>
+              <li>사람과 캐릭터가 함께 만들어가는 관계</li>
+              <li>내가 없는 사이에도 이어지는 페르소나의 일상</li>
+              <li>경쟁 없는 평화로운 소셜 월드</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="service-highlight fade-in">
+          <div class="service-highlight__visual" style="background:linear-gradient(135deg, #1a0d20, #2d1040);">🎉</div>
+          <div class="service-highlight__content">
+            <h3>퀴즈쇼 & 소셜 이벤트</h3>
+            <p>우당탕탕 왁자지껄! 슈퍼타운에서 열리는 라이브 퀴즈쇼와 다양한 소셜 이벤트에 참여하세요. 함께 즐기고, 슈퍼빈도 획득하는 슈퍼타운의 축제.</p>
+            <ul class="service-highlight__list">
+              <li>실시간 참여형 퀴즈 게임쇼</li>
+              <li>시즌별 소셜 이벤트</li>
+              <li>참여 보상 — 슈퍼빈 획득</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="service-highlight fade-in">
+          <div class="service-highlight__visual">🏠</div>
+          <div class="service-highlight__content">
+            <h3>마이스페이스 & 버추얼 쇼룸</h3>
+            <p>마이스페이스에서 나만의 공간을 꾸미고, 버추얼 쇼룸에서 자신만의 전시와 콘텐츠를 공유하세요. 슈퍼타운 소셜 허브에서 이웃들과 자유롭게 교류.</p>
+            <ul class="service-highlight__list">
+              <li>마이스페이스 하우징 — 나만의 공간 꾸미기</li>
+              <li>버추얼 쇼룸 — 전시, 공유, 소통</li>
+              <li>꾸미기 아이템 (의상, 액세서리, 소품)</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="service-highlight fade-in">
+          <div class="service-highlight__visual">🎭</div>
+          <div class="service-highlight__content">
+            <h3>IP 캐릭터 & B2B 공간</h3>
+            <p>다양한 IP 캐릭터와 브랜드가 입주한 특별한 공간. 엔카이브, 블루콘 등 IP 파트너의 캐릭터를 만나고, 부산시립미술관 같은 B2B 공간에서 새로운 문화를 경험하세요.</p>
+            <ul class="service-highlight__list">
+              <li>IP 캐릭터 콜라보레이션 (엔카이브, 유지태, 블루콘, 스파이시캐릭터)</li>
+              <li>B2B 브랜드 스페이스 (부산시립미술관 등)</li>
+              <li>VOD 전시관 & 콘서트홀 — 티켓부스 기반 문화 경험</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="service-highlight fade-in">
+          <div class="service-highlight__visual" style="background:linear-gradient(135deg, #150d25, #251040);">🔮</div>
+          <div class="service-highlight__content">
+            <h3>슈퍼타운의 골목들</h3>
+            <p>슈퍼타운 곳곳에 숨겨진 재미있는 공간들. 타로점집에서 AI 타로 리딩을 받아보고, 보드마켓에서 커뮤니티 기반 거래를 즐기세요.</p>
+            <ul class="service-highlight__list">
+              <li>타로점집 — AI 타로 리딩</li>
+              <li>보드마켓 — 커뮤니티 거래</li>
+              <li>계속 추가되는 새로운 공간들</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 액션 어드벤쳐 — 로드맵 -->
+        <div style="text-align:center; margin-top:var(--space-2xl); padding:var(--space-xl); background:var(--bg-card); border:1px solid var(--border-color); border-radius:var(--radius-lg);" class="fade-in">
+          <span class="badge badge--primary" style="margin-bottom:var(--space-md);">Coming Soon</span>
+          <h3 style="font-size:var(--font-size-lg); margin-bottom:var(--space-sm);">액션 어드벤쳐 게임</h3>
+          <p style="color:var(--text-tertiary); font-size:var(--font-size-sm); font-style:italic;">
+            "이기는 게임이 아닌, 다시 돌아오게 되는 게임"<br>
+            <span style="font-size:var(--font-size-xs);">서투른 초능력으로 떠나는 따뜻한 모험 — 로드맵에서 확인하세요</span>
+          </p>
+        </div>
+
+        <!-- 재화 시스템 -->
+        <div class="section-header fade-in" style="margin-top:var(--space-3xl);">
+          <span class="section-label">재화 시스템</span>
+          <h2 class="section-title" style="font-size:var(--font-size-xl);">슈퍼빈 & 슈퍼윙</h2>
+        </div>
+        <div class="currency-block fade-in">
+          <div class="currency-block__icon">🫘</div>
+          <div>
+            <h4>슈퍼빈 <span style="color:var(--color-primary); font-size:var(--font-size-sm);">SuperBean (무료 재화)</span></h4>
+            <p>슈퍼타운에서 보낸 시간이 슈퍼빈이 됩니다. 활동에 참여하고 획득한 슈퍼빈으로 희소성 있는 꾸미기 아이템 — 의상, 액세서리, 하우징 소품 등 — 을 구매할 수 있습니다.</p>
+          </div>
+        </div>
+        <div class="currency-block fade-in" style="margin-top:var(--space-md);">
+          <div class="currency-block__icon">🪽</div>
+          <div>
+            <h4>슈퍼윙 <span style="color:var(--color-accent); font-size:var(--font-size-sm);">SuperWing (프리미엄 재화)</span></h4>
+            <p>특별한 프리미엄 아이템을 슈퍼윙으로 만나보세요. 한정판 의상, 시즌 한정 아이템, 프리미엄 하우징 소품 등 더 특별한 꾸미기 경험을 제공합니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mobile Panel -->
+    <section class="section service-panel" id="panel-mobile" style="background: var(--bg-secondary);">
+      <div class="container">
+        <div class="service-highlight fade-in">
+          <div class="service-highlight__visual" style="background:linear-gradient(135deg, #150d25, #251040);">📖</div>
+          <div class="service-highlight__content">
+            <h3>나만의 인터렉티브 스토리</h3>
+            <p>이미지와 영상으로 나만의 인터렉티브 에피소드를 만들어보세요. 선택지를 넣어 이야기의 갈래를 만들고, 완성된 스토리를 다른 사람들과 공유할 수 있어요. 로맨스, 판타지, 미스터리 — 어떤 장르든 OK!</p>
+            <ul class="service-highlight__list">
+              <li>이미지/영상으로 쉽게 만드는 스토리</li>
+              <li>선택지를 넣어 결말이 바뀌는 인터렉티브 경험</li>
+              <li>만든 이야기를 공유하고, 반응을 확인</li>
+              <li>다양한 장르 — 로맨스, 판타지, 미스터리, 일상</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 크리에이터 + 유저 Dual Flow -->
+        <div class="section-header fade-in" style="margin-top:var(--space-2xl);">
+          <span class="section-label">Interactive Story</span>
+          <h2 class="section-title" style="font-size:var(--font-size-xl);">만들고, 공유하고, 함께 즐기기</h2>
+        </div>
+
+        <div class="story-flow-service fade-in">
+          <div class="sf-side">
+            <div class="sf-side__icon">✍️</div>
+            <h3>내 이야기를 만들어볼까?</h3>
+            <p>이미지와 영상을 활용해 나만의 에피소드를 만들고, 모두에게 공유해보세요.</p>
+            <div class="sf-steps">
+              <div class="sf-step"><span class="sf-step__num">1</span> 이미지/영상으로 장면 구성하기</div>
+              <div class="sf-step"><span class="sf-step__num">2</span> 분기 선택지 넣어서 갈래 만들기</div>
+              <div class="sf-step"><span class="sf-step__num">3</span> 완성된 에피소드 공유하기</div>
+              <div class="sf-step"><span class="sf-step__num">4</span> 사람들의 반응 확인하기</div>
+            </div>
+          </div>
+          <div class="sf-side">
+            <div class="sf-side__icon">📖</div>
+            <h3>재밌는 이야기에 빠져볼까?</h3>
+            <p>수많은 이야기 중 내 취향에 맞는 에피소드를 발견하고, 선택으로 결말을 바꿔보세요.</p>
+            <div class="sf-steps">
+              <div class="sf-step"><span class="sf-step__num">1</span> 장르별 스토리 탐색 & 발견</div>
+              <div class="sf-step"><span class="sf-step__num">2</span> 선택지로 이야기를 바꾸며 몰입</div>
+              <div class="sf-step"><span class="sf-step__num">3</span> 다른 사람들의 선택과 비교해보기</div>
+              <div class="sf-step"><span class="sf-step__num">4</span> 마음에 드는 크리에이터 팔로우하기</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="service-highlight fade-in" style="margin-top:var(--space-3xl);">
+          <div class="service-highlight__visual" style="background:linear-gradient(135deg, #150d25, #251040);">🤖</div>
+          <div class="service-highlight__content">
+            <h3>AI 페르소나 챗봇</h3>
+            <p>표정과 제스쳐가 살아있는 3D AI 친구와 언제 어디서든 대화하세요. PC의 AI 페르소나를 모바일에서도 그대로 만날 수 있어요.</p>
+            <ul class="service-highlight__list">
+              <li>3D 캐릭터 표정/제스쳐가 재현되는 AI 챗봇</li>
+              <li>PC와 공통 — 크로스 플랫폼</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Web Panel -->
+    <section class="section service-panel" id="panel-web" style="background: var(--bg-secondary);">
+      <div class="container">
+        <div class="section-header fade-in">
+          <span class="section-label">Web Service</span>
+          <h2 class="section-title">웹에서도 만나는 SuperPlat</h2>
+          <p class="section-subtitle">모바일 서비스의 핵심 기능을 웹 브라우저에서도 이용할 수 있습니다.</p>
+        </div>
+
+        <div class="service-highlight fade-in">
+          <div class="service-highlight__visual" style="background:linear-gradient(135deg, #0a1a15, #0d2018);">✍️</div>
+          <div class="service-highlight__content">
+            <h3>인터렉티브 스토리 에디터</h3>
+            <p>넓은 화면에서 장면 구성, 선택지 편집, 미리보기를 한눈에. 이미지와 영상으로 나만의 인터렉티브 스토리를 만들고 공유하세요.</p>
+            <ul class="service-highlight__list">
+              <li>이미지/영상 기반 장면 구성</li>
+              <li>분기 선택지 편집</li>
+              <li>미리보기 및 공유</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="service-highlight fade-in">
+          <div class="service-highlight__visual" style="background:linear-gradient(135deg, #150d25, #251040);">📖</div>
+          <div class="service-highlight__content">
+            <h3>콘텐츠 탐색 & 감상</h3>
+            <p>다른 크리에이터가 만든 인터렉티브 스토리를 웹에서도 탐색하고 플레이하세요. 다양한 장르의 이야기 속으로 빠져들 수 있습니다.</p>
+            <ul class="service-highlight__list">
+              <li>장르별 스토리 탐색</li>
+              <li>선택지로 결말을 바꾸며 몰입</li>
+              <li>크리에이터 팔로우 및 반응</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="service-highlight fade-in">
+          <div class="service-highlight__visual" style="background:linear-gradient(135deg, #0d1520, #152030);">🤖</div>
+          <div class="service-highlight__content">
+            <h3>AI 페르소나 챗봇</h3>
+            <p>모바일과 동일한 AI 대화 경험을 웹에서도. 웹 브라우저에서 AI 페르소나 캐릭터와 대화하세요.</p>
+            <ul class="service-highlight__list">
+              <li>웹에서도 AI 페르소나 캐릭터와 대화</li>
+              <li>모바일과 동일한 경험</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="web-tool-preview fade-in" style="margin-top:var(--space-2xl);">
+          <div class="web-tool-toolbar">
+            <span class="web-tool-dot" style="background:#ff5f57"></span>
+            <span class="web-tool-dot" style="background:#febc2e"></span>
+            <span class="web-tool-dot" style="background:#28c840"></span>
+            <span style="flex:1; text-align:center; font-size:var(--font-size-xs); color:var(--text-tertiary);">SuperPlat Web — Story Editor</span>
+          </div>
+          <div class="web-tool-body">
+            <div style="font-size:48px;">✍️</div>
+            <h3>인터렉티브 스토리 웹 에디터</h3>
+            <p style="color: var(--text-secondary); max-width: 500px;">넓은 화면에서 더 편리하게 장면을 구성하고, 선택지를 편집하고, 미리보기를 확인하세요.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 슈퍼타운의 주민들 — NPC 프로필 (PC 탭 하단) -->
+    <section class="section service-panel" id="panel-npc" style="background: var(--bg-secondary);">
+      <div class="container">
+        <div class="section-header fade-in">
+          <span class="section-label">Residents of SuperTown</span>
+          <h2 class="section-title">슈퍼타운의 주민들</h2>
+          <p class="section-subtitle">슈퍼타운에서 만나게 될 다양한 캐릭터들을 소개합니다.</p>
+        </div>
+
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:var(--space-lg);" class="fade-in">
+          <div class="diff-point" style="text-align:center;">
+            <div class="diff-point__icon">🤓</div>
+            <div class="diff-point__title">다올</div>
+            <div class="diff-point__desc">타운홀 큐레이터<br><span style="font-size:10px; color:var(--text-tertiary);">안경 청년 · 박식한 안내자</span></div>
+          </div>
+          <div class="diff-point" style="text-align:center;">
+            <div class="diff-point__icon">☕</div>
+            <div class="diff-point__title">보리</div>
+            <div class="diff-point__desc">카페 매니저<br><span style="font-size:10px; color:var(--text-tertiary);">활발한 여성 · 따뜻한 환영</span></div>
+          </div>
+          <div class="diff-point" style="text-align:center;">
+            <div class="diff-point__icon">💅</div>
+            <div class="diff-point__title">소담</div>
+            <div class="diff-point__desc">살롱 큐레이터<br><span style="font-size:10px; color:var(--text-tertiary);">우아한 여성 · 소박한 아름다움</span></div>
+          </div>
+          <div class="diff-point" style="text-align:center;">
+            <div class="diff-point__icon">🏦</div>
+            <div class="diff-point__title">태은</div>
+            <div class="diff-point__desc">슈퍼뱅크 매니저<br><span style="font-size:10px; color:var(--text-tertiary);">안경 남성 · 꼼꼼한 관리자</span></div>
+          </div>
+          <div class="diff-point" style="text-align:center;">
+            <div class="diff-point__icon">🎨</div>
+            <div class="diff-point__title">그리</div>
+            <div class="diff-point__desc">풍경 아티스트<br><span style="font-size:10px; color:var(--text-tertiary);">여성 화가 · 감성적인 시선</span></div>
+          </div>
+          <div class="diff-point" style="text-align:center;">
+            <div class="diff-point__icon">🎸</div>
+            <div class="diff-point__title">한결</div>
+            <div class="diff-point__desc">버스킹 듀오 · 기타<br><span style="font-size:10px; color:var(--text-tertiary);">남성 · 한결같은 멜로디</span></div>
+          </div>
+          <div class="diff-point" style="text-align:center;">
+            <div class="diff-point__icon">🎤</div>
+            <div class="diff-point__title">하람</div>
+            <div class="diff-point__desc">버스킹 듀오 · 보컬<br><span style="font-size:10px; color:var(--text-tertiary);">남성 · 하늘의 목소리</span></div>
+          </div>
+          <div class="diff-point" style="text-align:center;">
+            <div class="diff-point__icon">🌟</div>
+            <div class="diff-point__title">미미 (MiMi)</div>
+            <div class="diff-point__desc">슈퍼플랫 가이드<br><span style="font-size:10px; color:var(--text-tertiary);">귀여운 마스코트 · 대표 안내자</span></div>
+          </div>
+          <div class="diff-point" style="text-align:center;">
+            <div class="diff-point__icon">📺</div>
+            <div class="diff-point__title">시온</div>
+            <div class="diff-point__desc">미디어관 안내자<br><span style="font-size:10px; color:var(--text-tertiary);">VOD 전시관 · 새로운 세계를 보여주다</span></div>
+          </div>
+          <div class="diff-point" style="text-align:center;">
+            <div class="diff-point__icon">🎵</div>
+            <div class="diff-point__title">세나</div>
+            <div class="diff-point__desc">콘서트홀 디렉터<br><span style="font-size:10px; color:var(--text-tertiary);">세련된 무대 연출가</span></div>
+          </div>
+          <div class="diff-point" style="text-align:center;">
+            <div class="diff-point__icon">💎</div>
+            <div class="diff-point__title">루비</div>
+            <div class="diff-point__desc">스타일 어드바이저<br><span style="font-size:10px; color:var(--text-tertiary);">아이템샵 패셔니스타</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Play Loop -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header fade-in">
+          <span class="section-label">Core Play Loop</span>
+          <h2 class="section-title">SuperPlat 플레이 사이클</h2>
+          <p class="section-subtitle">5단계 순환 구조로 오래 머무는 플레이 경험을 제공합니다.</p>
+        </div>
+
+        <div class="loop-visual fade-in">
+          <div class="loop-item">
+            <div class="loop-item__icon">🎨</div>
+            <div class="loop-item__name">Create</div>
+            <div class="loop-item__desc">페르소나 생성<br>마이스페이스 꾸미기</div>
+          </div>
+          <span class="loop-sep">→</span>
+          <div class="loop-item">
+            <div class="loop-item__icon">💬</div>
+            <div class="loop-item__name">Socialize</div>
+            <div class="loop-item__desc">슈퍼타운 소셜<br>스토리 기반 교류</div>
+          </div>
+          <span class="loop-sep">→</span>
+          <div class="loop-item">
+            <div class="loop-item__icon">🎉</div>
+            <div class="loop-item__name">Play</div>
+            <div class="loop-item__desc">퀴즈쇼 · 이벤트<br>소셜 활동</div>
+          </div>
+          <span class="loop-sep">→</span>
+          <div class="loop-item">
+            <div class="loop-item__icon">💎</div>
+            <div class="loop-item__name">Earn</div>
+            <div class="loop-item__desc">슈퍼빈 획득, 슈퍼윙으로 프리미엄 아이템</div>
+          </div>
+          <span class="loop-sep">→</span>
+          <div class="loop-item">
+            <div class="loop-item__icon">✨</div>
+            <div class="loop-item__name">Express</div>
+            <div class="loop-item__desc">꾸미기 · 전시<br>보드마켓 거래</div>
+          </div>
+        </div>
+        <p style="text-align:center; color:var(--text-tertiary); font-size:var(--font-size-sm);" class="fade-in">↻ 지속성 · 반복성 · 관계성의 순환</p>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="../assets/js/global.js"></script>
+  <script>
+    (function() {
+      const heroData = {
+        about: {
+          eyebrow: 'About SuperPlat',
+          title: '함께 어울리는 소셜 월드,<br>AI 페르소나와 함께',
+          desc: '다양한 캐릭터들이 AI 페르소나 기반으로 자율적으로 생활하는 세상에 사람들이 들어와 관계를 맺고 함께 지내는 소셜 플랫폼. PC의 3D 월드부터 모바일 인터렉티브 스토리까지.',
+          visual: '🌐',
+          bg: 'var(--color-gradient-hero)'
+        },
+        pc: {
+          eyebrow: 'PC Service',
+          title: '사람과 AI가 함께하는<br>3D 소셜 월드, 슈퍼타운',
+          desc: 'UE5 기반 3D 소셜 월드. 다양한 캐릭터들과 관계를 맺고, 퀴즈쇼에 참여하고, 마이스페이스를 꾸미고, IP 공간을 탐험하세요.',
+          visual: '🖥️',
+          bg: 'linear-gradient(135deg, #0a0a1a 0%, #0d1a2d 50%, #0a1520 100%)'
+        },
+        mobile: {
+          eyebrow: 'Mobile Service',
+          title: '나만의 이야기를 만들고,<br>함께 즐겨보세요',
+          desc: '인터렉티브 스토리를 직접 만들어 공유하고, 다른 사람들의 이야기 속에서 선택으로 결말을 바꿔보세요. AI 페르소나 챗봇과도 대화할 수 있어요.',
+          visual: '📱',
+          bg: 'linear-gradient(135deg, #0a0a1a 0%, #1a0d25 50%, #250d35 100%)'
+        },
+        web: {
+          eyebrow: 'Web Service',
+          title: '웹에서도 만나는<br>SuperPlat',
+          desc: '인터렉티브 스토리 에디터, 콘텐츠 탐색, AI 페르소나 챗봇 — 웹 브라우저에서도 SuperPlat의 핵심 경험을 즐기세요.',
+          visual: '🌐',
+          bg: 'linear-gradient(135deg, #0a0a1a 0%, #0a1a15 50%, #0d2018 100%)'
+        }
+      };
+
+      function switchHeroTab(tabName) {
+        const data = heroData[tabName];
+        if (!data) return;
+
+        // Update hero content with fade
+        const title = document.getElementById('heroTitle');
+        const desc = document.getElementById('heroDesc');
+        const visual = document.getElementById('heroVisual');
+        const eyebrow = document.getElementById('heroEyebrow');
+        const hero = document.getElementById('serviceHero');
+
+        [title, desc, visual].forEach(el => el.style.opacity = '0');
+
+        setTimeout(() => {
+          eyebrow.textContent = data.eyebrow;
+          title.innerHTML = data.title;
+          desc.textContent = data.desc;
+          visual.textContent = data.visual;
+          hero.style.background = data.bg;
+          [title, desc, visual].forEach(el => el.style.opacity = '1');
+        }, 200);
+
+        // Switch hero tab buttons
+        document.querySelectorAll('.hero-tab').forEach(btn => btn.classList.remove('active'));
+        const activeBtn = document.querySelector(`[data-hero-tab="${tabName}"]`);
+        if (activeBtn) activeBtn.classList.add('active');
+
+        // Switch panels
+        document.querySelectorAll('.service-panel').forEach(p => p.classList.remove('active'));
+        const panel = document.getElementById('panel-' + tabName);
+        if (panel) panel.classList.add('active');
+        // Show NPC section when PC tab is active
+        const npcPanel = document.getElementById('panel-npc');
+        if (npcPanel) npcPanel.classList.toggle('active', tabName === 'pc');
+      }
+
+      // Bind hero tab clicks
+      document.querySelectorAll('.hero-tab').forEach(btn => {
+        btn.addEventListener('click', () => switchHeroTab(btn.dataset.heroTab));
+      });
+
+      // URL param support: ?tab=pc, ?tab=mobile, ?tab=web
+      const params = new URLSearchParams(window.location.search);
+      const tabParam = params.get('tab');
+      if (tabParam && heroData[tabParam]) {
+        switchHeroTab(tabParam);
+      }
+    })();
+  </script>
+</body>
+</html>

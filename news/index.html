@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>News — SUPERPLAT</title>
+  <link rel="stylesheet" href="../assets/css/variables.css">
+  <link rel="stylesheet" href="../assets/css/global.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <style>
+    .news-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: var(--space-xl);
+    }
+
+    @media (max-width: 800px) {
+      .news-list {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main>
+    <div class="page-hero">
+      <div class="container">
+        <h1 class="page-hero__title fade-in">News</h1>
+        <p class="page-hero__desc fade-in">SuperPlat의 최신 소식을 확인하세요.</p>
+      </div>
+    </div>
+
+    <section class="section">
+      <div class="container">
+        <div class="tabs" data-tabs="news">
+          <button class="tab-btn active" data-tab="notice">공지사항</button>
+          <button class="tab-btn" data-tab="update">업데이트</button>
+          <button class="tab-btn" data-tab="event">이벤트</button>
+        </div>
+
+        <div data-tab-group="news">
+          <!-- 공지사항 -->
+          <div class="tab-content active" id="notice">
+            <div class="news-list fade-in">
+              <div class="card">
+                <div class="card__image"><span>IMAGE</span></div>
+                <div class="card__body">
+                  <span class="card__tag">공지</span>
+                  <h3 class="card__title">SuperPlat 모바일·웹 서비스 출시 안내</h3>
+                  <p class="card__desc">3월 CBT가 시작됩니다. AI 챗봇, 초기 마이스페이스, 생성형 소셜 게임을 먼저 경험해보세요.</p>
+                  <p class="card__date">2026.02.28</p>
+                </div>
+              </div>
+              <div class="card">
+                <div class="card__image"><span>IMAGE</span></div>
+                <div class="card__body">
+                  <span class="card__tag">공지</span>
+                  <h3 class="card__title">이용약관 및 개인정보처리방침 개정 안내</h3>
+                  <p class="card__desc">서비스 런칭에 맞춰 이용약관과 개인정보처리방침이 개정됩니다.</p>
+                  <p class="card__date">2026.02.20</p>
+                </div>
+              </div>
+              <div class="card">
+                <div class="card__image"><span>IMAGE</span></div>
+                <div class="card__body">
+                  <span class="card__tag">공지</span>
+                  <h3 class="card__title">SuperPlat 공식 커뮤니티 오픈!</h3>
+                  <p class="card__desc">Discord, Instagram, YouTube 공식 채널이 오픈되었습니다. 지금 팔로우하세요.</p>
+                  <p class="card__date">2026.02.10</p>
+                </div>
+              </div>
+              <div class="card">
+                <div class="card__image"><span>IMAGE</span></div>
+                <div class="card__body">
+                  <span class="card__tag">공지</span>
+                  <h3 class="card__title">부산시립미술관 IP 스페이스 입주 확정</h3>
+                  <p class="card__desc">현실의 미술관이 슈퍼타운 안으로. 가상 전시 경험을 곧 만나보세요.</p>
+                  <p class="card__date">2026.02.01</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 업데이트 -->
+          <div class="tab-content" id="update">
+            <div class="news-list fade-in">
+              <div class="card">
+                <div class="card__image"><span>IMAGE</span></div>
+                <div class="card__body">
+                  <span class="card__tag">업데이트</span>
+                  <h3 class="card__title">AI 페르소나 시스템 미리보기</h3>
+                  <p class="card__desc">3D 캐릭터의 표정과 제스쳐가 살아있는 AI 페르소나. 개발 진행 상황을 공개합니다.</p>
+                  <p class="card__date">2026.02.20</p>
+                </div>
+              </div>
+              <div class="card">
+                <div class="card__image"><span>IMAGE</span></div>
+                <div class="card__body">
+                  <span class="card__tag">업데이트</span>
+                  <h3 class="card__title">마이스페이스 시스템 공개</h3>
+                  <p class="card__desc">드래그 앤 드롭으로 쉽게 꾸미는 나만의 공간. 수백 가지 가구와 소품을 확인하세요.</p>
+                  <p class="card__date">2026.02.12</p>
+                </div>
+              </div>
+              <div class="card">
+                <div class="card__image"><span>IMAGE</span></div>
+                <div class="card__body">
+                  <span class="card__tag">업데이트</span>
+                  <h3 class="card__title">IP 콜라보 라인업 공개</h3>
+                  <p class="card__desc">엔카이브, 유지태(올드보이), 블루콘, 스파이시캐릭터 — 슈퍼타운에 입주할 IP 파트너를 소개합니다.</p>
+                  <p class="card__date">2026.01.30</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 이벤트 -->
+          <div class="tab-content" id="event">
+            <div class="news-list fade-in">
+              <div class="card">
+                <div class="card__image"><span>IMAGE</span></div>
+                <div class="card__body">
+                  <span class="card__tag">이벤트</span>
+                  <h3 class="card__title">런칭 기념 크리에이터 공모전</h3>
+                  <p class="card__desc">SuperPlat에서 여러분의 창작물을 보여주세요. 총 상금 500만원!</p>
+                  <p class="card__date">2026.02.15</p>
+                </div>
+              </div>
+              <div class="card">
+                <div class="card__image"><span>IMAGE</span></div>
+                <div class="card__body">
+                  <span class="card__tag">이벤트</span>
+                  <h3 class="card__title">사전등록 보상 안내</h3>
+                  <p class="card__desc">사전등록 달성 인원에 따라 추가 보상이 지급됩니다. 현재 50,000명 달성!</p>
+                  <p class="card__date">2026.02.05</p>
+                </div>
+              </div>
+              <div class="card">
+                <div class="card__image"><span>IMAGE</span></div>
+                <div class="card__body">
+                  <span class="card__tag">이벤트</span>
+                  <h3 class="card__title">Discord 오픈 기념 이벤트</h3>
+                  <p class="card__desc">Discord에 가입하고 자기소개를 남기면 선착순 1,000명에게 슈퍼빈 지급!</p>
+                  <p class="card__date">2026.01.25</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+    <!-- Community Links -->
+    <section class="section" style="background: var(--bg-secondary);">
+      <div class="container">
+        <div class="section-header fade-in">
+          <span class="section-label">Community</span>
+          <h2 class="section-title">커뮤니티에 참여하세요</h2>
+        </div>
+        <div class="grid-3 fade-in">
+          <a href="https://discord.gg/BNRVBgJd" target="_blank" class="feature-card" style="text-align:center;">
+            <div class="feature-card__icon" style="margin:0 auto var(--space-lg);font-size:36px;width:64px;height:64px;background:rgba(88,101,242,0.15);">
+              <span style="font-size:28px;">💬</span>
+            </div>
+            <div class="feature-card__title">Discord</div>
+            <div class="feature-card__desc">실시간 채팅, 이벤트, 개발팀 소통</div>
+          </a>
+          <a href="https://www.instagram.com/superplat.official/" target="_blank" class="feature-card" style="text-align:center;">
+            <div class="feature-card__icon" style="margin:0 auto var(--space-lg);font-size:36px;width:64px;height:64px;background:rgba(228,64,95,0.15);">
+              <span style="font-size:28px;">📸</span>
+            </div>
+            <div class="feature-card__title">Instagram</div>
+            <div class="feature-card__desc">비주얼 콘텐츠, 아트워크, 비하인드</div>
+          </a>
+          <a href="https://www.youtube.com/@SuperPlat.official" target="_blank" class="feature-card" style="text-align:center;">
+            <div class="feature-card__icon" style="margin:0 auto var(--space-lg);font-size:36px;width:64px;height:64px;background:rgba(255,0,0,0.15);">
+              <span style="font-size:28px;">▶️</span>
+            </div>
+            <div class="feature-card__title">YouTube</div>
+            <div class="feature-card__desc">개발 일지, 트레일러, 게임플레이</div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  <footer id="site-footer"></footer>
+  <script src="../assets/js/global.js"></script>
+</body>
+</html>

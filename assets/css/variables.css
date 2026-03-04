@@ -1,0 +1,132 @@
+/* ============================================
+   SuperPlat Design Tokens
+   ============================================ */
+
+:root {
+  /* ── Brand Colors ── */
+  --color-primary: #a8ff00;
+  --color-primary-dim: #7acc00;
+  --color-primary-glow: rgba(168, 255, 0, 0.3);
+  --color-secondary: #c084fc;
+  --color-secondary-dim: #9333ea;
+  --color-accent-pink: #f472b6;
+  --color-gradient-brand: linear-gradient(135deg, #a8ff00 0%, #00e5ff 100%);
+  --color-gradient-feminine: linear-gradient(135deg, #c084fc 0%, #f472b6 100%);
+  --color-gradient-hero: linear-gradient(180deg, #0a0a1a 0%, #111128 50%, #0d0d20 100%);
+
+  /* ── Dark Mode (default) ── */
+  --bg-primary: #0a0a0f;
+  --bg-secondary: #111119;
+  --bg-tertiary: #1a1a2e;
+  --bg-card: #16161e;
+  --bg-card-hover: #1e1e2a;
+  --bg-header: rgba(17, 17, 17, 0.4);
+  --bg-overlay: rgba(0, 0, 0, 0.6);
+
+  --text-primary: #f0f0f5;
+  --text-secondary: #a0a0b8;
+  --text-tertiary: #6b6b80;
+  --text-inverse: #0a0a0f;
+
+  --border-color: rgba(255, 255, 255, 0.08);
+  --border-color-hover: rgba(255, 255, 255, 0.15);
+
+  /* ── Light Mode ── */
+  --bg-primary-light: #f8f8fc;
+  --bg-secondary-light: #ffffff;
+  --bg-tertiary-light: #f0f0f5;
+  --bg-card-light: #ffffff;
+  --bg-card-hover-light: #f5f5fa;
+  --bg-header-light: rgba(255, 255, 255, 0.85);
+
+  --text-primary-light: #111119;
+  --text-secondary-light: #555570;
+  --text-tertiary-light: #888898;
+
+  --border-color-light: rgba(0, 0, 0, 0.08);
+  --border-color-hover-light: rgba(0, 0, 0, 0.15);
+
+  /* ── Typography ── */
+  --font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-size-xs: 0.75rem;    /* 12px */
+  --font-size-sm: 0.875rem;   /* 14px */
+  --font-size-base: 1rem;     /* 16px */
+  --font-size-md: 1.125rem;   /* 18px */
+  --font-size-lg: 1.25rem;    /* 20px */
+  --font-size-xl: 1.5rem;     /* 24px */
+  --font-size-2xl: 2rem;      /* 32px */
+  --font-size-3xl: 2.5rem;    /* 40px */
+  --font-size-4xl: 3.5rem;    /* 56px */
+  --font-size-hero: 4rem;     /* 64px */
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-extrabold: 800;
+
+  --line-height-tight: 1.2;
+  --line-height-normal: 1.5;
+  --line-height-relaxed: 1.7;
+
+  /* ── Spacing ── */
+  --space-xs: 0.25rem;   /* 4px */
+  --space-sm: 0.5rem;    /* 8px */
+  --space-md: 1rem;      /* 16px */
+  --space-lg: 1.5rem;    /* 24px */
+  --space-xl: 2rem;      /* 32px */
+  --space-2xl: 3rem;     /* 48px */
+  --space-3xl: 4rem;     /* 64px */
+  --space-4xl: 6rem;     /* 96px */
+  --space-5xl: 8rem;     /* 128px */
+
+  /* ── Layout ── */
+  --max-width: 1200px;
+  --max-width-wide: 1400px;
+  --header-height: 72px;
+  --footer-height: auto;
+
+  /* ── Border Radius ── */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 24px;
+  --radius-full: 9999px;
+
+  /* ── Shadows ── */
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.5);
+  --shadow-glow: 0 0 20px var(--color-primary-glow);
+
+  /* ── Transitions ── */
+  --transition-fast: 150ms ease;
+  --transition-base: 250ms ease;
+  --transition-slow: 400ms ease;
+
+  /* ── Z-Index ── */
+  --z-dropdown: 100;
+  --z-header: 1000;
+  --z-overlay: 2000;
+  --z-modal: 3000;
+}
+
+/* ── Light Mode Overrides ── */
+[data-theme="light"] {
+  --bg-primary: var(--bg-primary-light);
+  --bg-secondary: var(--bg-secondary-light);
+  --bg-tertiary: var(--bg-tertiary-light);
+  --bg-card: var(--bg-card-light);
+  --bg-card-hover: var(--bg-card-hover-light);
+  --bg-header: var(--bg-header-light);
+  --text-primary: var(--text-primary-light);
+  --text-secondary: var(--text-secondary-light);
+  --text-tertiary: var(--text-tertiary-light);
+  --border-color: var(--border-color-light);
+  --border-color-hover: var(--border-color-hover-light);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.15);
+  --color-gradient-hero: linear-gradient(180deg, #e8e8f0 0%, #f0f0fa 50%, #e8e8f0 100%);
+}

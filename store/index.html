@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Store — SUPERPLAT</title>
+  <link rel="stylesheet" href="../assets/css/variables.css">
+  <link rel="stylesheet" href="../assets/css/global.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <style>
+    .store-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: var(--space-lg);
+    }
+
+    .store-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      transition: all var(--transition-base);
+      position: relative;
+    }
+
+    .store-item:hover {
+      border-color: var(--color-primary);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+    }
+
+    .store-item__image {
+      aspect-ratio: 16/9;
+      background: var(--bg-tertiary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 48px;
+      position: relative;
+    }
+
+    .store-item__badge {
+      position: absolute;
+      top: var(--space-sm);
+      right: var(--space-sm);
+    }
+
+    .store-item__bonus {
+      position: absolute;
+      top: var(--space-sm);
+      left: var(--space-sm);
+      background: var(--color-primary);
+      color: #000;
+      font-size: 11px;
+      font-weight: var(--font-weight-bold);
+      padding: 2px 8px;
+      border-radius: var(--radius-full);
+    }
+
+    .store-item__body {
+      padding: var(--space-lg);
+    }
+
+    .store-item__name {
+      font-size: var(--font-size-md);
+      font-weight: var(--font-weight-bold);
+      margin-bottom: var(--space-xs);
+    }
+
+    .store-item__desc {
+      font-size: var(--font-size-xs);
+      color: var(--text-secondary);
+      margin-bottom: var(--space-sm);
+    }
+
+    .store-item__amount {
+      font-size: var(--font-size-sm);
+      color: var(--text-secondary);
+      margin-bottom: var(--space-sm);
+    }
+
+    .store-item__price {
+      font-size: var(--font-size-lg);
+      color: var(--color-primary);
+      font-weight: var(--font-weight-bold);
+    }
+
+    .store-item--highlight {
+      border-color: var(--color-primary);
+      box-shadow: 0 0 20px rgba(168, 255, 0, 0.08);
+    }
+
+    .store-item--highlight::after {
+      content: '인기';
+      position: absolute;
+      top: -10px;
+      right: var(--space-md);
+      background: var(--color-primary);
+      color: #000;
+      font-size: 10px;
+      font-weight: var(--font-weight-bold);
+      padding: 2px 10px;
+      border-radius: var(--radius-full);
+    }
+
+    .store-item--limited .store-item__image {
+      background: linear-gradient(135deg, #1a0830, #2e1050);
+    }
+
+    .currency-intro {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: var(--space-xl);
+      align-items: center;
+      max-width: 700px;
+      margin: 0 auto var(--space-2xl);
+      padding: var(--space-xl);
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-xl);
+    }
+
+    .currency-intro__icon {
+      width: 64px; height: 64px;
+      border-radius: var(--radius-full);
+      background: linear-gradient(135deg, rgba(168, 255, 0, 0.2), rgba(168, 255, 0, 0.05));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 28px;
+    }
+
+    .currency-intro h3 {
+      font-size: var(--font-size-lg);
+      margin-bottom: var(--space-xs);
+    }
+
+    .currency-intro p {
+      font-size: var(--font-size-sm);
+      color: var(--text-secondary);
+      line-height: var(--line-height-relaxed);
+    }
+
+    @media (max-width: 800px) {
+      .store-grid { grid-template-columns: 1fr; }
+      .currency-intro { grid-template-columns: 1fr; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main>
+    <div class="page-hero">
+      <div class="container">
+        <h1 class="page-hero__title fade-in">Store</h1>
+        <p class="page-hero__desc fade-in">슈퍼윙을 충전하고 더 특별한 경험을 즐기세요</p>
+      </div>
+    </div>
+
+    <section class="section">
+      <div class="container">
+        <!-- 슈퍼윙 소개 -->
+        <div class="currency-intro fade-in">
+          <div class="currency-intro__icon">🪽</div>
+          <div>
+            <h3>슈퍼윙 <span style="color:var(--color-primary); font-size:var(--font-size-sm);">SuperWing</span></h3>
+            <p>내 페르소나에게 날개를 달아주는 프리미엄 재화. 프리미엄 의상, 한정판 아이템, 시즌 패스, 특별 공간 입장권 등을 슈퍼윙으로 이용하세요.</p>
+          </div>
+        </div>
+
+        <div class="section-header fade-in">
+          <span class="section-label">SuperWing Charge</span>
+          <h2 class="section-title">슈퍼윙 충전</h2>
+          <p class="section-subtitle">PC 가격 기준 · 부가세 포함</p>
+        </div>
+
+        <div class="store-grid fade-in">
+          <!-- Tier 1 -->
+          <div class="store-item store-item--limited">
+            <div class="store-item__image">
+              🎁
+              <span class="store-item__bonus">+100% 보너스</span>
+            </div>
+            <div class="store-item__body">
+              <div class="store-item__name">신규 유저 환영 팩</div>
+              <div class="store-item__desc">계정당 1회 구매 가능</div>
+              <div class="store-item__amount">🪽 20개</div>
+              <div class="store-item__price">₩1,100</div>
+            </div>
+          </div>
+
+          <!-- Tier 2 -->
+          <div class="store-item">
+            <div class="store-item__image" style="background:linear-gradient(135deg, #0d1520, #152030);">🪽</div>
+            <div class="store-item__body">
+              <div class="store-item__name">슈퍼윙 미니</div>
+              <div class="store-item__desc">부담 없는 소액 충전</div>
+              <div class="store-item__amount">🪽 10개</div>
+              <div class="store-item__price">₩1,100</div>
+            </div>
+          </div>
+
+          <!-- Tier 3 (인기) -->
+          <div class="store-item store-item--highlight">
+            <div class="store-item__image" style="background:linear-gradient(135deg, #0d1a28, #182838);">
+              🪽
+              <span class="store-item__bonus">+10% 보너스</span>
+            </div>
+            <div class="store-item__body">
+              <div class="store-item__name">슈퍼윙 레귤러</div>
+              <div class="store-item__desc">가장 인기 있는 상품</div>
+              <div class="store-item__amount">🪽 55개</div>
+              <div class="store-item__price">₩5,500</div>
+            </div>
+          </div>
+
+          <!-- Tier 4 -->
+          <div class="store-item">
+            <div class="store-item__image" style="background:linear-gradient(135deg, #081828, #0d2840);">
+              🪽
+              <span class="store-item__bonus">+10% 보너스</span>
+            </div>
+            <div class="store-item__body">
+              <div class="store-item__name">슈퍼윙 밸류</div>
+              <div class="store-item__desc">알뜰 패키지</div>
+              <div class="store-item__amount">🪽 110개</div>
+              <div class="store-item__price">₩11,000</div>
+            </div>
+          </div>
+
+          <!-- Tier 5 -->
+          <div class="store-item">
+            <div class="store-item__image" style="background:linear-gradient(135deg, #150d25, #251040);">
+              🪽
+              <span class="store-item__bonus">+15% 보너스</span>
+            </div>
+            <div class="store-item__body">
+              <div class="store-item__name">슈퍼윙 프리미엄</div>
+              <div class="store-item__desc">진정한 팬을 위한</div>
+              <div class="store-item__amount">🪽 345개</div>
+              <div class="store-item__price">₩33,000</div>
+            </div>
+          </div>
+
+          <!-- Tier 6 -->
+          <div class="store-item">
+            <div class="store-item__image" style="background:linear-gradient(135deg, #280810, #401020);">
+              🪽
+              <span class="store-item__bonus">+20% 보너스</span>
+            </div>
+            <div class="store-item__body">
+              <div class="store-item__name">슈퍼윙 메가팩</div>
+              <div class="store-item__desc">최고의 가치</div>
+              <div class="store-item__amount">🪽 1,200개</div>
+              <div class="store-item__price">₩110,000</div>
+            </div>
+          </div>
+        </div>
+
+        <p style="text-align:center; color:var(--text-tertiary); font-size:var(--font-size-xs); margin-top:var(--space-xl);" class="fade-in">
+          상품 가격 및 보너스는 변경될 수 있습니다. · 2025.11.11 기준
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="../assets/js/global.js"></script>
+</body>
+</html>

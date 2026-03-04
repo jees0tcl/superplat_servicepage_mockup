@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>World — SUPERPLAT</title>
+  <link rel="stylesheet" href="../assets/css/variables.css">
+  <link rel="stylesheet" href="../assets/css/global.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <style>
+    .worldview-hero {
+      min-height: 60vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: linear-gradient(180deg, #0a0a1a 0%, #110d28 50%, #0a0a1a 100%);
+      position: relative;
+      overflow: hidden;
+      padding: var(--space-4xl) var(--space-lg);
+    }
+
+    .worldview-hero .particles-bg::before {
+      background: radial-gradient(circle, var(--color-secondary) 0%, transparent 70%);
+      opacity: 0.1;
+    }
+
+    .worldview-hero .particles-bg::after {
+      background: radial-gradient(circle, var(--color-accent-pink) 0%, transparent 70%);
+      opacity: 0.08;
+    }
+
+    .worldview-hero__content {
+      position: relative;
+      z-index: 1;
+      max-width: 700px;
+    }
+
+    .worldview-hero__content h1 {
+      font-size: var(--font-size-4xl);
+      font-weight: var(--font-weight-extrabold);
+      margin-bottom: var(--space-lg);
+      line-height: var(--line-height-tight);
+    }
+
+    .worldview-hero__content h1 em {
+      font-style: normal;
+      background: var(--color-gradient-feminine);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .worldview-hero__content p {
+      color: var(--text-secondary);
+      font-size: var(--font-size-md);
+      line-height: var(--line-height-relaxed);
+    }
+
+    .story-section { max-width: 800px; margin: 0 auto; }
+
+    .story-block {
+      margin-bottom: var(--space-2xl);
+      padding: var(--space-xl);
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      border-left: 3px solid var(--color-secondary);
+    }
+
+    .story-block h3 {
+      font-size: var(--font-size-lg);
+      margin-bottom: var(--space-md);
+      color: var(--color-secondary);
+    }
+
+    .story-block p {
+      color: var(--text-secondary);
+      line-height: var(--line-height-relaxed);
+      font-size: var(--font-size-sm);
+    }
+
+    /* ── IP Characters ── */
+    .ip-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--space-xl);
+    }
+
+    .ip-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      transition: all var(--transition-base);
+      text-align: center;
+    }
+
+    .ip-card:hover {
+      border-color: var(--color-primary);
+      transform: translateY(-6px);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+    }
+
+    .ip-card__avatar {
+      height: 200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 64px;
+      position: relative;
+    }
+
+    .ip-card__avatar--1 { background: linear-gradient(135deg, #1a0830, #2e1050); }
+    .ip-card__avatar--2 { background: linear-gradient(135deg, #0d1a28, #182838); }
+    .ip-card__avatar--3 { background: linear-gradient(135deg, #081828, #0d2840); }
+    .ip-card__avatar--4 { background: linear-gradient(135deg, #280810, #401020); }
+
+    .ip-card__body { padding: var(--space-xl); }
+
+    .ip-card__name {
+      font-size: var(--font-size-md);
+      font-weight: var(--font-weight-bold);
+      margin-bottom: var(--space-xs);
+    }
+
+    .ip-card__origin {
+      font-size: var(--font-size-xs);
+      color: var(--color-primary);
+      letter-spacing: 1px;
+      margin-bottom: var(--space-sm);
+    }
+
+    .ip-card__desc {
+      font-size: var(--font-size-sm);
+      color: var(--text-secondary);
+      line-height: var(--line-height-relaxed);
+    }
+
+    /* ── IP Space ── */
+    .ip-space-showcase {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-2xl);
+      align-items: center;
+    }
+
+    .ip-space-visual {
+      aspect-ratio: 16/10;
+      background: linear-gradient(135deg, #0a1520, #152030);
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 64px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .ip-space-visual::after {
+      content: 'BUSAN MUSEUM OF ART';
+      position: absolute;
+      bottom: var(--space-md);
+      left: var(--space-md);
+      font-size: var(--font-size-xs);
+      color: var(--text-tertiary);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .ip-space-info h3 {
+      font-size: var(--font-size-2xl);
+      font-weight: var(--font-weight-bold);
+      margin-bottom: var(--space-md);
+    }
+
+    .ip-space-info p {
+      color: var(--text-secondary);
+      line-height: var(--line-height-relaxed);
+      margin-bottom: var(--space-lg);
+    }
+
+    /* ── NPC Characters ── */
+    .npc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: var(--space-xl);
+    }
+
+    .npc-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      transition: all var(--transition-base);
+    }
+
+    .npc-card:hover {
+      border-color: var(--color-secondary);
+      transform: translateY(-4px);
+      box-shadow: 0 0 30px rgba(192, 132, 252, 0.1);
+    }
+
+    .npc-card__avatar {
+      height: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 56px;
+    }
+
+    .npc-card__avatar--1 { background: linear-gradient(135deg, #1a0d2e, #2d1040); }
+    .npc-card__avatar--2 { background: linear-gradient(135deg, #0d1a2e, #102840); }
+    .npc-card__avatar--3 { background: linear-gradient(135deg, #0d2e1a, #104028); }
+    .npc-card__avatar--4 { background: linear-gradient(135deg, #2e1a0d, #402810); }
+    .npc-card__avatar--5 { background: linear-gradient(135deg, #2e0d1a, #401028); }
+    .npc-card__avatar--6 { background: linear-gradient(135deg, #0d2e2e, #104040); }
+
+    .npc-card__body { padding: var(--space-xl); }
+    .npc-card__name { font-size: var(--font-size-md); font-weight: var(--font-weight-bold); margin-bottom: var(--space-xs); }
+    .npc-card__role { font-size: var(--font-size-xs); color: var(--color-secondary); margin-bottom: var(--space-sm); }
+    .npc-card__desc { font-size: var(--font-size-sm); color: var(--text-secondary); line-height: var(--line-height-relaxed); }
+
+    @media (max-width: 1280px) {
+      .ip-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 800px) {
+      .ip-grid { grid-template-columns: 1fr; }
+      .ip-space-showcase { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main>
+    <!-- Hero -->
+    <section class="worldview-hero">
+      <div class="particles-bg"></div>
+      <div class="worldview-hero__content fade-in">
+        <span class="section-label">The World of SuperPlat</span>
+        <h1>슈퍼타운,<br><em>따뜻한 모험이 시작되는 곳</em></h1>
+        <p>경쟁 없는 평화로운 공존. 서투른 초능력을 가진 캐릭터들이 살아가는 따뜻한 세상, 슈퍼타운의 이야기 속으로 떠나보세요.</p>
+      </div>
+    </section>
+
+    <!-- Story -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header fade-in">
+          <span class="section-label">Story</span>
+          <h2 class="section-title">세계관</h2>
+        </div>
+
+        <div class="story-section">
+          <div class="story-block fade-in">
+            <h3>슈퍼타운의 탄생</h3>
+            <p>어딘가에 조용히 존재하던 작은 세계, 슈퍼타운. 이곳에는 서투른 초능력을 가진 캐릭터들이 평화롭게 공존하며 살아갑니다. 경쟁도, 순위도, 승패도 없는 이 세상에서 중요한 건 관계와 이야기, 그리고 함께하는 시간입니다.</p>
+          </div>
+
+          <div class="story-block fade-in">
+            <h3>페르소나의 일상</h3>
+            <p>슈퍼타운에 발을 디딘 사람들은 자신만의 분신, '페르소나'를 만들 수 있습니다. 페르소나는 단순한 아바타가 아닙니다. 표정과 제스쳐가 살아있는 또 다른 '나'이자, 내가 없는 사이에도 슈퍼타운에서 계속 살아가는 소중한 존재입니다.</p>
+          </div>
+
+          <div class="story-block fade-in">
+            <h3>느려도 되는 세상</h3>
+            <p>슈퍼타운은 빠르지 않아도 괜찮은 세상입니다. 마이스페이스에서 나만의 공간을 꾸미고, 이웃과 인사를 나누고, 느긋하게 모험을 떠나세요. 언제 돌아와도 환대받는, 다시 돌아오게 되는 세상.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- IP Characters -->
+    <section class="section" style="background: var(--bg-secondary);" id="ip">
+      <div class="container">
+        <div class="section-header fade-in">
+          <span class="section-label">IP Collaboration</span>
+          <h2 class="section-title">슈퍼타운에서 만나는 특별한 캐릭터</h2>
+          <p class="section-subtitle">다양한 IP 콜라보레이션으로 슈퍼타운은 더 풍성해집니다.</p>
+        </div>
+
+        <div class="ip-grid fade-in">
+          <div class="ip-card">
+            <div class="ip-card__avatar ip-card__avatar--1">🎭</div>
+            <div class="ip-card__body">
+              <div class="ip-card__name">엔카이브</div>
+              <div class="ip-card__origin">NCHIVE</div>
+              <div class="ip-card__desc">슈퍼타운에 입주한 새로운 한류돌</div>
+            </div>
+          </div>
+          <div class="ip-card">
+            <div class="ip-card__avatar ip-card__avatar--2">🎬</div>
+            <div class="ip-card__body">
+              <div class="ip-card__name">유지태 (올드보이)</div>
+              <div class="ip-card__origin">OLDBOY</div>
+              <div class="ip-card__desc">한국 영화의 아이콘이 슈퍼타운에. 올드보이 IP를 기반으로 한 특별한 콜라보레이션 콘텐츠.</div>
+            </div>
+          </div>
+          <div class="ip-card">
+            <div class="ip-card__avatar ip-card__avatar--3">💙</div>
+            <div class="ip-card__body">
+              <div class="ip-card__name">블루콘</div>
+              <div class="ip-card__origin">BLUECON</div>
+              <div class="ip-card__desc">감성적인 캐릭터</div>
+            </div>
+          </div>
+          <div class="ip-card">
+            <div class="ip-card__avatar ip-card__avatar--4">🌶️</div>
+            <div class="ip-card__body">
+              <div class="ip-card__name">스파이시캐릭터</div>
+              <div class="ip-card__origin">SPICY CHARACTER</div>
+              <div class="ip-card__desc">개성 넘치는 캐릭터 IP. 스파이시한 매력으로 슈퍼타운에 활력을 불어넣습니다.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- IP Space — 부산시립미술관 -->
+    <section class="section" id="ip-space">
+      <div class="container">
+        <div class="section-header fade-in">
+          <span class="section-label">IP Space</span>
+          <h2 class="section-title">현실의 공간이 슈퍼타운 안으로</h2>
+        </div>
+
+        <div class="ip-space-showcase fade-in">
+          <div class="ip-space-visual">🏛️</div>
+          <div class="ip-space-info">
+            <h3>부산시립미술관 in SuperPlat</h3>
+            <p>현실의 문화 공간이 슈퍼타운 안으로. 부산시립미술관이 SuperPlat의 첫 번째 IP 스페이스로 입주합니다. 가상 공간에서 전시를 감상하고, 아티스트와 교류하는 새로운 미술관 경험.</p>
+            <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);">
+              <span class="badge badge--primary">가상 전시 감상</span>
+              <span class="badge badge--secondary">아티스트 교류</span>
+              <span class="badge badge--pink">문화 콘텐츠</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AI NPCs (슈퍼타운 주민) -->
+    <section class="section" style="background: var(--bg-secondary);" id="characters">
+      <div class="container">
+        <div class="section-header fade-in">
+          <span class="section-label">SuperTown Residents</span>
+          <h2 class="section-title">슈퍼타운의 주민들</h2>
+          <p class="section-subtitle">슈퍼타운에서 만나게 될 다양한 캐릭터들</p>
+        </div>
+
+        <div class="npc-grid fade-in">
+          <div class="npc-card">
+            <div class="npc-card__avatar npc-card__avatar--1">🧙</div>
+            <div class="npc-card__body">
+              <div class="npc-card__name">루미나</div>
+              <div class="npc-card__role">세계관 안내자</div>
+              <div class="npc-card__desc">슈퍼타운에 처음 온 이들을 환영하는 수호자. 이 세상의 비밀과 이야기를 알고 있다.</div>
+            </div>
+          </div>
+          <div class="npc-card">
+            <div class="npc-card__avatar npc-card__avatar--2">👨‍🍳</div>
+            <div class="npc-card__body">
+              <div class="npc-card__name">셰프 마로</div>
+              <div class="npc-card__role">힐링 카페 운영자</div>
+              <div class="npc-card__desc">슈퍼타운 중심의 카페를 운영하며, 특별한 레시피로 방문자들에게 힐링을 선물한다.</div>
+            </div>
+          </div>
+          <div class="npc-card">
+            <div class="npc-card__avatar npc-card__avatar--3">🌱</div>
+            <div class="npc-card__body">
+              <div class="npc-card__name">플로라</div>
+              <div class="npc-card__role">가든 매니저</div>
+              <div class="npc-card__desc">슈퍼타운의 농장과 정원을 관리하는 자연의 수호자.</div>
+            </div>
+          </div>
+          <div class="npc-card">
+            <div class="npc-card__avatar npc-card__avatar--4">🎨</div>
+            <div class="npc-card__body">
+              <div class="npc-card__name">아르테</div>
+              <div class="npc-card__role">크리에이티브 디렉터</div>
+              <div class="npc-card__desc">마이스페이스 꾸미기를 도와주는 인테리어 전문가. 트렌디한 감각의 소유자.</div>
+            </div>
+          </div>
+          <div class="npc-card">
+            <div class="npc-card__avatar npc-card__avatar--5">🎤</div>
+            <div class="npc-card__body">
+              <div class="npc-card__name">MC 스파크</div>
+              <div class="npc-card__role">소셜 이벤트 진행자</div>
+              <div class="npc-card__desc">슈퍼타운의 에너지 넘치는 이벤트 호스트. 새로운 소셜 이벤트로 모두를 즐겁게!</div>
+            </div>
+          </div>
+          <div class="npc-card">
+            <div class="npc-card__avatar npc-card__avatar--6">🔮</div>
+            <div class="npc-card__body">
+              <div class="npc-card__name">네뷸라</div>
+              <div class="npc-card__role">스토리 위버</div>
+              <div class="npc-card__desc">인터렉티브 스토리의 서술자. 당신의 선택에 따라 이야기를 엮어간다.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="../assets/js/global.js"></script>
+</body>
+</html>
